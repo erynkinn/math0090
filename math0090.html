@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATH 0090 · Single Variable Calculus, Part I · Brown University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --accent:#8B1A1A;
+  --light:#faf8f4;
+  --mid:#f0ede6;
+  --text:#1a1a1a;
+  --muted:#666;
+  --border:#d8d3c8;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--light);color:var(--text);min-height:100vh;}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:var(--light);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;
+  border-bottom:2px solid var(--text);
+  max-width:100%;
+}
+.nav-brand{font-family:'Source Serif 4',serif;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);padding:14px 0;white-space:nowrap;}
+.nav-links{display:flex;gap:0;}
+.nav-links button{
+  background:none;border:none;border-left:1px solid var(--border);
+  padding:14px 20px;
+  font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:400;
+  letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;transition:all 0.15s;
+}
+.nav-links button:hover,.nav-links button.active{color:var(--text);background:var(--mid);}
+
+/* LAYOUT */
+.site{max-width:860px;margin:0 auto;padding:0 2rem;}
+
+/* SECTIONS */
+.section{display:none;padding:2.5rem 0 4rem;}
+.section.active{display:block;}
+
+/* HERO */
+.hero{border-bottom:1px solid var(--border);padding-bottom:2rem;margin-bottom:2.5rem;}
+.hero-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;margin-bottom:0.5rem;}
+.hero-title{font-family:'Source Serif 4',serif;font-size:44px;font-weight:300;line-height:1.1;color:var(--text);margin-bottom:0.4rem;}
+.hero-title em{font-style:italic;color:var(--accent);}
+.hero-sub{font-size:14px;color:var(--muted);font-weight:300;letter-spacing:0.02em;}
+.hero-meta{display:flex;gap:2rem;margin-top:1.5rem;flex-wrap:wrap;}
+.meta-item{display:flex;flex-direction:column;gap:2px;}
+.meta-label{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);}
+.meta-val{font-size:13px;font-weight:500;color:var(--text);}
+.meta-val a{color:var(--accent);text-decoration:none;}
+.meta-val a:hover{text-decoration:underline;}
+
+/* CARDS */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);}
+.card{background:var(--light);padding:1.25rem 1.25rem 1.5rem;position:relative;}
+.card-num{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:0.5rem;}
+.card-title{font-family:'Source Serif 4',serif;font-size:16px;font-weight:400;color:var(--text);margin-bottom:0.5rem;}
+.card-desc{font-size:13px;color:var(--muted);line-height:1.6;}
+.card-accent{position:absolute;top:0;left:0;width:3px;height:100%;background:var(--accent);}
+
+/* SECTION HEADINGS */
+.sec-head{font-family:'Source Serif 4',serif;font-size:22px;font-weight:300;color:var(--text);margin-bottom:1.5rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border);}
+.sec-head span{color:var(--accent);font-style:italic;}
+
+/* SCHEDULE TABLE */
+.schedule{width:100%;border-collapse:collapse;font-size:13px;}
+.schedule th{text-align:left;padding:8px 12px;font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+.schedule td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5;}
+.schedule tr:last-child td{border-bottom:none;}
+.schedule tr:hover td{background:var(--mid);}
+.week-num{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);white-space:nowrap;}
+.dates{font-size:12px;color:var(--muted);white-space:nowrap;}
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:3px;font-weight:500;letter-spacing:0.04em;margin-left:6px;white-space:nowrap;}
+.badge-exam{background:#fde8e8;color:#8B1A1A;}
+.badge-test{background:#e8f0fd;color:#1a478b;}
+.badge-break{background:#f0f0e8;color:#555;margin-left:0;margin-right:6px;}
+
+/* GRADE BARS */
+.grade-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.grade-row:last-child{border-bottom:none;}
+.grade-name{font-size:13px;flex:1;min-width:180px;}
+.grade-bar-wrap{flex:2;background:var(--mid);height:6px;border-radius:2px;overflow:hidden;}
+.grade-bar{height:100%;background:var(--accent);border-radius:2px;}
+.grade-pct{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);min-width:34px;text-align:right;}
+
+/* RESOURCES */
+.res-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);}
+.res-item{background:var(--light);padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:background 0.1s;}
+.res-item:hover{background:var(--mid);}
+.res-title{font-size:14px;font-weight:500;color:var(--text);}
+.res-desc{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5;}
+.res-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent);border:1px solid currentColor;padding:2px 7px;border-radius:2px;white-space:nowrap;flex-shrink:0;}
+.res-tag a{color:inherit;text-decoration:none;}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-q{font-size:14px;font-weight:500;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:start;gap:1rem;padding:1rem 0;list-style:none;user-select:none;}
+.faq-q::after{content:'＋';font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--muted);flex-shrink:0;}
+.faq-item.open .faq-q::after{content:'－';}
+.faq-a{font-size:13px;color:var(--muted);line-height:1.7;padding-bottom:1rem;display:none;}
+.faq-item.open .faq-a{display:block;}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.info-block{margin-bottom:1.5rem;}
+.info-block h4{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:0.5rem;}
+.info-block p{font-size:13px;line-height:1.7;color:var(--text);}
+.section-divider{height:1px;background:var(--border);margin:2rem 0;}
+
+/* CUTOFF GRID */
+.cutoff-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:1rem;}
+.cutoff-card{background:var(--light);padding:1rem 1.25rem;}
+.cutoff-label{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:4px;}
+.cutoff-val{font-size:15px;font-weight:500;}
+.cutoff-note{font-size:12px;color:var(--muted);font-weight:400;}
+
+/* FOOTER */
+footer{
+  border-top:2px solid var(--text);
+  padding:1.5rem 2rem;
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:2rem;
+}
+footer span{font-size:12px;color:var(--muted);}
+.footer-brand{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;color:var(--accent);}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  nav{padding:0 1rem;}
+  .nav-brand{font-size:11px;}
+  .nav-links button{padding:14px 12px;font-size:11px;}
+  .site{padding:0 1rem;}
+  .hero-title{font-size:32px;}
+  .two-col{grid-template-columns:1fr;}
+  .hero-meta{gap:1rem;}
+  footer{flex-direction:column;gap:0.5rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Math 0090</div>
+  <div class="nav-links">
+    <button class="active" onclick="show('home',this)">Home</button>
+    <button onclick="show('schedule',this)">Schedule</button>
+    <button onclick="show('grades',this)">Grades</button>
+    <button onclick="show('resources',this)">Resources</button>
+    <button onclick="show('faq',this)">FAQ</button>
+  </div>
+</nav>
+
+<div class="site">
+
+<!-- HOME -->
+<div id="home" class="section active">
+  <div class="hero">
+    <div class="hero-label">Brown University · Spring 2026</div>
+    <div class="hero-title">Single Variable<br><em>Calculus,</em> Part I</div>
+    <div class="hero-sub">MATH 0090 — Limits, Derivatives, and Integrals</div>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Course Head</span>
+        <span class="meta-val">Yu-Wen Hsu</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Email</span>
+        <span class="meta-val"><a href="mailto:yu-wen_hsu@brown.edu">yu-wen_hsu@brown.edu</a></span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">S01 Lecture</span>
+        <span class="meta-val">Tu/Th 9:00–10:30am</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">S02 Lecture</span>
+        <span class="meta-val">Tu/Th 1:00–2:20pm</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Canvas</span>
+        <span class="meta-val"><a href="https://canvas.brown.edu/courses/1101664" target="_blank">Open ↗</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-head">What you'll <span>learn</span></div>
+  <div class="card-grid">
+    <div class="card"><div class="card-accent"></div><div class="card-num">01</div><div class="card-title">Limits</div><div class="card-desc">Foundations of calculus — understanding how functions behave as inputs approach a value.</div></div>
+    <div class="card"><div class="card-accent"></div><div class="card-num">02</div><div class="card-title">Derivatives</div><div class="card-desc">Rates of change, differentiation rules, chain rule, implicit differentiation, and applications.</div></div>
+    <div class="card"><div class="card-accent"></div><div class="card-num">03</div><div class="card-title">Integrals</div><div class="card-desc">Antiderivatives, definite integrals, the Fundamental Theorem of Calculus, and substitution.</div></div>
+    <div class="card"><div class="card-accent"></div><div class="card-num">04</div><div class="card-title">Applications</div><div class="card-desc">Optimization, related rates, curve sketching, areas, and volumes.</div></div>
+  </div>
+
+  <div class="section-divider"></div>
+  <div class="sec-head">Course <span>overview</span></div>
+  <div class="two-col">
+    <div>
+      <div class="info-block">
+        <h4>Prerequisites</h4>
+        <p>Precalculus (algebraic functions & trigonometry). Students concerned about their background should consider Math 0050 and Math 0060. For a trig refresher, see the Trigonometry Boot Camp link in Resources.</p>
+      </div>
+      <div class="info-block">
+        <h4>Workload</h4>
+        <p>~180 hours total over 14 weeks. Expect 9–9.5 hrs/week outside class: homework (4.5 hrs/wk), reading (1.5 hrs/wk), exam prep, and a final group project.</p>
+      </div>
+    </div>
+    <div>
+      <div class="info-block">
+        <h4>Recitation sections</h4>
+        <p>C01/C02 Tu 9–10:20am · C03 Tu 6:40–8pm · C04 Tu 2:30–3:50pm. Attendance is mandatory. Includes weekly quizzes and two technique tests.</p>
+      </div>
+      <div class="info-block">
+        <h4>Homework</h4>
+        <p>Problem sets due Tuesdays by noon on Gradescope. No late submissions. Two lowest scores dropped. First PSet due Tue 1/27; PS 0 due Mon 1/26 (+1 bonus point).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<div id="schedule" class="section">
+  <div class="sec-head">Tentative <span>schedule</span></div>
+  <table class="schedule">
+    <thead>
+      <tr><th>Week</th><th>Dates</th><th>Topics</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="week-num">01</td><td class="dates">Jan 21–23</td><td>Exponents &amp; Logarithms (§1.5, 1.6)</td></tr>
+      <tr><td class="week-num">02</td><td class="dates">Jan 26–30</td><td>Limits (§2.1, 2.2, 2.4)</td></tr>
+      <tr><td class="week-num">03</td><td class="dates">Feb 2–6</td><td>Limits, Definition of the Derivative (§2.5, 2.6, 3.1)</td></tr>
+      <tr><td class="week-num">04</td><td class="dates">Feb 9–13</td><td>Derivative Rules (§3.2–3.5)</td></tr>
+      <tr><td class="week-num">05</td><td class="dates">Feb 18–20</td><td>Chain Rule, Implicit Differentiation (§3.6, 3.7)</td></tr>
+      <tr><td class="week-num">06</td><td class="dates">Feb 23–27</td><td>Derivatives of Logarithms, Inverse Trig Functions (§3.8, 3.9)<span class="badge badge-test">Diff. Test · 2/24</span></td></tr>
+      <tr><td class="week-num">07</td><td class="dates">Mar 2–6</td><td>Related Rates, Extreme Values (§3.10, 4.1)</td></tr>
+      <tr><td class="week-num">08</td><td class="dates">Mar 9–13</td><td>Mean Value Theorem, Concavity (§4.2–4.4)<span class="badge badge-exam">Exam 1 · 3/12</span></td></tr>
+      <tr><td class="week-num">09</td><td class="dates">Mar 16–20</td><td>L'Hôpital's Rule, Curve Sketching (§4.4, 4.5)</td></tr>
+      <tr><td class="week-num">10</td><td class="dates">Mar 23–27</td><td style="color:#888;font-style:italic;"><span class="badge badge-break">Spring Break</span>No classes</td></tr>
+      <tr><td class="week-num">11</td><td class="dates">Mar 30–Apr 3</td><td>Optimization, Antiderivatives (§4.6, 4.8)</td></tr>
+      <tr><td class="week-num">12</td><td class="dates">Apr 6–10</td><td>Definite Integrals (§5.1–5.3)<span class="badge badge-exam">Exam 2 · 4/9</span></td></tr>
+      <tr><td class="week-num">13</td><td class="dates">Apr 13–17</td><td>Fundamental Theorem of Calculus, Substitution (§5.4, 5.5)</td></tr>
+      <tr><td class="week-num">14</td><td class="dates">Apr 20–24</td><td>Areas, Volumes (§5.6, 6.1)<span class="badge badge-test">Int. Test · 4/21</span></td></tr>
+      <tr><td class="week-num">15</td><td class="dates">Apr 27–May 1</td><td>Review<span class="badge badge-exam">Final · TBD</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- GRADES -->
+<div id="grades" class="section">
+  <div class="sec-head">Grade <span>breakdown</span></div>
+  <div style="margin-bottom:2.5rem;">
+    <div class="grade-row"><span class="grade-name">Homework</span><div class="grade-bar-wrap"><div class="grade-bar" style="width:25%"></div></div><span class="grade-pct">25%</span></div>
+    <div class="grade-row"><span class="grade-name">Exam 1</span><div class="grade-bar-wrap"><div class="grade-bar" style="width:15%"></div></div><span class="grade-pct">15%</span></div>
+    <div class="grade-row"><span class="grade-name">Exam 2</span><div class="grade-bar-wrap"><div class="grade-bar" style="width:15%"></div></div><span class="grade-pct">15%</span></div>
+    <div class="grade-row"><span class="grade-name">Recitation quizzes &amp; participation</span><div class="grade-bar-wrap"><div class="grade-bar" style="width:10%"></div></div><span class="grade-pct">10%</span></div>
+    <div class="grade-row"><span class="grade-name">In-class quizzes &amp; participation</span><div class="grade-bar-wrap"><div class="grade-bar" style="width:10%"></div></div><span class="grade-pct">10%</span></div>
+    <div class="grade-row"><span class="grade-name">Differentiation techniques test</span><div class="grade-bar-wrap"><div class="grade-bar" style="width:6%"></div></div><span class="grade-pct">6%</span></div>
+    <div class="grade-row"><span class="grade-name">Final group project</span><div class="grade-bar-wrap"><div class="grade-bar" style="width:6%"></div></div><span class="grade-pct">6%</span></div>
+    <div class="grade-row"><span class="grade-name">Final exam</span><div class="grade-bar-wrap"><div class="grade-bar" style="width:8%"></div></div><span class="grade-pct">8%</span></div>
+    <div class="grade-row"><span class="grade-name">Integration techniques test</span><div class="grade-bar-wrap"><div class="grade-bar" style="width:5%"></div></div><span class="grade-pct">5%</span></div>
+  </div>
+
+  <div class="sec-head">Letter grade <span>cutoffs</span></div>
+  <div class="cutoff-grid">
+    <div class="cutoff-card"><div class="cutoff-label">S DIST (Distinction)</div><div class="cutoff-val">≥ 90% <span class="cutoff-note">(max cutoff)</span></div></div>
+    <div class="cutoff-card"><div class="cutoff-label">S (Satisfactory)</div><div class="cutoff-val">≥ 65% <span class="cutoff-note">(max cutoff)</span></div></div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);line-height:1.7;">Cutoffs are determined at the end of the semester and may be lowered (never raised) based on overall grade distribution. Individual grades are not curved. S DIST marks do not appear on the official transcript but are used internally for honors and Phi Beta Kappa eligibility.</p>
+</div>
+
+<!-- RESOURCES -->
+<div id="resources" class="section">
+  <div class="sec-head">Help &amp; <span>resources</span></div>
+  <div class="res-list">
+    <div class="res-item">
+      <div><div class="res-title">Office Hours</div><div class="res-desc">Math 90 teaching team — Zoom or in person, no appointment needed. Schedule posted on Canvas.</div></div>
+      <div class="res-tag">Drop-in</div>
+    </div>
+    <div class="res-item">
+      <div><div class="res-title">Ed Discussion</div><div class="res-desc">Ask and answer questions about problems and concepts. Most effective when students help each other.</div></div>
+      <div class="res-tag">Online</div>
+    </div>
+    <div class="res-item">
+      <div><div class="res-title">Math Resource Center — Math 90</div><div class="res-desc">Sundays &amp; Mondays 8–9:30pm (location TBD). For Math 90 students only. UTAs available. No questions required to attend.</div></div>
+      <div class="res-tag">Drop-in</div>
+    </div>
+    <div class="res-item">
+      <div><div class="res-title">Dept. MRC (all math courses)</div><div class="res-desc">Foxboro Auditorium, Mon–Thu 8–10pm. Recommended Tue/Wed when Math 90 MRC is closed.</div></div>
+      <div class="res-tag">Drop-in</div>
+    </div>
+    <div class="res-item">
+      <div><div class="res-title">Peer Group Tutoring</div><div class="res-desc">Brown's Academic Tutoring Program — group sessions for Math 0090, limited availability.</div></div>
+      <div class="res-tag">Sign-up</div>
+    </div>
+    <div class="res-item">
+      <div><div class="res-title">Trigonometry Boot Camp</div><div class="res-desc">Online refresher for trig before or during the course. Recommended if you just need a quick review.</div></div>
+      <div class="res-tag">Self-paced</div>
+    </div>
+    <div class="res-item">
+      <div><div class="res-title">Gradescope</div><div class="res-desc">Submit homework as PDF. Due Tuesdays by noon EST. See Canvas for submission instructions. PS 0 due Mon 1/26.</div></div>
+      <div class="res-tag">Submissions</div>
+    </div>
+    <div class="res-item">
+      <div><div class="res-title">Canvas</div><div class="res-desc">Course materials, problem sets, announcements, and office hour schedule. Available to all students from Mon 1/19.</div></div>
+      <div class="res-tag"><a href="https://canvas.brown.edu/courses/1101664" target="_blank">Open ↗</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div id="faq" class="section">
+  <div class="sec-head">Common <span>questions</span></div>
+  <div id="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I submit homework late?</div>
+      <div class="faq-a">No late homework is accepted — this includes illness, absence, and adding the course late. To accommodate minor issues, your two lowest homework scores are dropped at the end of the semester.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I attend a different recitation section ("recitation hopping")?</div>
+      <div class="faq-a">Recitation hopping is not allowed as a regular practice. If you have a one-time conflict, contact your TA to explain the situation and ask about attending a different section that week.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How does the grading curve work?</div>
+      <div class="faq-a">Individual grades are not curved. The only flexibility is that final letter-grade cutoffs are set at the end of the semester and can be lowered (never raised). Scoring above 65% guarantees at least an S; scoring above 90% guarantees at least an S DIST.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What is the Final Group Project?</div>
+      <div class="faq-a">A 6% component where groups explore topics or theorems from the course. Past projects have included songs, apps, games, stories, and poetry. Group project guidelines will be posted mid-semester.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Are calculators allowed on exams?</div>
+      <div class="faq-a">No — calculators are not permitted during any exams or tests in this course.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What if I miss more than two recitations due to illness?</div>
+      <div class="faq-a">The two-drop policy is intended to cover unpreventable absences. If a documented illness or issue causes you to miss more than two recitations, contact your instructor — they may drop additional grades to account for the absence.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I work with other students on homework?</div>
+      <div class="faq-a">Yes, collaboration is encouraged. However, you must write up and submit your own solutions. Copying another student's work or submitting their answers as your own violates Brown's Academic Code.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">I'm worried about my math background. What should I do?</div>
+      <div class="faq-a">If you're concerned about your precalculus background, consider taking Math 0050 and Math 0060 first. For a trig refresher only, check the Trigonometry Boot Camp link in the Resources tab.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">When do recitations start?</div>
+      <div class="faq-a">The first recitations start on Tuesday, January 27. Note that override codes are not given at the beginning of shopping period, but space usually opens up during the first two weeks of classes.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I submit homework on Gradescope?</div>
+      <div class="faq-a">Scan your handwritten work and upload as a PDF. You don't need to type up solutions, but the file must be readable — not upside-down, sideways, or blurry. Leave enough time before the noon Tuesday deadline to fix any technical issues. Illegible uploads will not be graded.</div>
+    </div>
+  </div>
+  <div style="margin-top:2rem;padding:1rem 1.25rem;background:var(--mid);border:1px solid var(--border);">
+    <p style="font-size:13px;color:var(--muted);">Have a question not listed here? Ask on <strong style="color:var(--text);">Ed Discussion</strong> or bring it to office hours — the teaching team is happy to help.</p>
+  </div>
+</div>
+
+</div><!-- /site -->
+
+<footer>
+  <span>MATH 0090 · Single Variable Calculus, Part I · Spring 2026 · Brown University</span>
+  <span class="footer-brand">Yu-Wen Hsu</span>
+</footer>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function toggleFaq(el) {
+  el.parentElement.classList.toggle('open');
+}
+</script>
+</body>
+</html>
